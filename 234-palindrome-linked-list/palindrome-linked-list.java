@@ -13,10 +13,10 @@ class Solution {
         if(head == null || head.next == null){
             return true;
         }
-
+        boolean flag = true;
         ListNode slow = head;
         ListNode fast = head;
-        ListNode prev, curr, temp;
+        ListNode prev, curr, temp, second_half;
 
         while(fast!=null && fast.next!=null){
             slow = slow.next;
@@ -32,14 +32,22 @@ class Solution {
             prev = curr;
             curr = temp;
         }
-
+        second_half = prev;
         while(prev!=null){
             if(head.val != prev.val){
-                return false;
+                flag = false;
             }
             head = head.next;
             prev = prev.next;
         }
-        return true;
+        curr = second_half;
+        prev = null;
+        while(curr!=null){
+            temp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = temp;
+        }
+        return flag;
     }
 }
