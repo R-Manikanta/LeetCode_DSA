@@ -18,20 +18,21 @@ class Solution {
         if(root == null || (root.left == null && root.right == null)){
             return;
         }
-        TreeNode temp = root.right;
-        if(root.left == null){
-            flatten(root.right);
-            return;
-        }
-         
-        root.right = root.left;
-        root.left = null;
-        flatten(root.right);
-        TreeNode current = root.right;
-        while(current.right!=null){
+        TreeNode current = root;
+        
+        while(current!=null){
+            if(current.left != null){
+                TreeNode predecessor = current.left;
+
+                while(predecessor.right != null){
+                    predecessor = predecessor.right;
+                }
+
+                predecessor.right = current.right;
+                current.right = current.left;
+                current.left = null;
+            }
             current = current.right;
         }
-        current.right = temp;
-        flatten(temp);
     }
 }
